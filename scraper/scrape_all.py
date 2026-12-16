@@ -25,7 +25,7 @@ def fetch_page(session, url):
         return None
     
     
-def scrape_all(max_pages=50):
+def scrape_all(max_pages=3):
     session = requests.Session()
     session.headers.update({
         "User-Agent": "price-tracker-learning-project (your-email@example.com)"
