@@ -49,6 +49,6 @@ def scrape_all(max_pages=50):
 
 
 if __name__ == "__main__":
-    books = scrape_all(max_pages=3)
+    books = scrape_all(max_pages=50)
     print(len(books))
     print(books[-1])
