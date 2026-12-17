@@ -99,16 +99,15 @@ def get_price_history(book_id):
 
 @app.route("/stats")
 def get_stats():
-    total_books = query("select count(*) as count from books")
-    average_price = query("select avg(price) as average_price from prices")
-    cheapest_price = query("select min(price) as cheapest_price from prices")
-    expensive_price = query("select max(price) as expensive_price from prices")
-    return jsonify({
-        "total_books": total_books[0]["count"],
-        "average_price": average_price[0]["average_price"],
-        "cheapest_price": cheapest_price[0]["cheapest_price"],
-        "expensive_price": expensive_price[0]["expensive_price"]
-    })
+    sql = (
+        "SELECT COUNT(*) AS total_books, "
+        "ROUND(AVG(price), 2) AS average_price, "
+        "MIN(price) AS cheapest_price, "
+        "MAX(price) AS most_expensive_price "
+        "FROM (" + LATEST_SQL + ") AS latest"
+    )
+    rows = query(sql)
+    return jsonify(rows[0])
 
 if __name__ == "__main__":
     app.run(debug=True)
