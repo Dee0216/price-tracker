@@ -12,8 +12,12 @@ def clean_books(books):
     df = df.drop(columns=["availability"])
 
     df = df.dropna(subset=["title", "price", "url"])
+    df = df[df["price"] > 0]
+
     df = df.drop_duplicates(subset="url")
     df["scraped_at"] = pd.Timestamp.now()
+    
+    
 
     return df
 
