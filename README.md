@@ -30,7 +30,7 @@ scraper/
 
 ## Setup
 ```
-git clone [your repo url]
+git clone https://github.com/Dee0216/price-tracker.git
 cd price-tracker
 python -m venv venv
 venv\Scripts\activate        # Mac/Linux: source venv/bin/activate
