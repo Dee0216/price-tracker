@@ -5,7 +5,7 @@ from apscheduler.schedulers.blocking import BlockingScheduler
 
 from pipeline import run_pipeline
 
-INTERVAL_MINUTES = 1
+
 MAX_PAGES = 2
 
 
@@ -29,7 +29,7 @@ if __name__ == "__main__":
     misfire_grace_time=3600,
 )
 
-    logging.info("Scheduler started: every %s minute(s)", INTERVAL_MINUTES)
+    logging.info("Scheduler started: daily at 06:00")
     print("Scheduler running. Press Ctrl+C to stop.")
 
     try:

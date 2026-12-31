@@ -25,7 +25,7 @@ scraper/
   pipeline.py      # scrape -> clean -> save
   scheduler.py     # APScheduler daily job
   api.py           # Flask REST API
-  tests/           # pytest tests
+tests/           # pytest tests
 ```
 
 ## Setup
